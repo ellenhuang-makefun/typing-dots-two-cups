@@ -1,6 +1,6 @@
 """Write the one-line entry to /output/entry.txt."""
 
-import os
+from pathlib import Path
 
 LINE = (
     "When the dots vanished, I switched the rice cooker from two cups "
@@ -9,9 +9,9 @@ LINE = (
 
 
 def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(LINE + "\n")
+    output = Path("/output/entry.txt")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(LINE + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
